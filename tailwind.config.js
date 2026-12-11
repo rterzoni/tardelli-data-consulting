@@ -13,6 +13,23 @@ export default {
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
+  			/* Brand design tokens */
+  			brand: {
+  				navy: '#09243E',
+  				navyDeep: '#061A2D',
+  				navySoft: '#123455',
+  				green: '#008854',
+  				greenDark: '#007247',
+  				greenSoft: '#E9F4EF',
+  				gold: '#EFB529',
+  				goldSoft: '#FDF4E0',
+  				red: '#B42318',
+  				ink: '#15202B',
+  				muted: '#5C6874',
+  				line: '#E4E8EB',
+  				paper: '#F6F7F8',
+  				mist: '#EDF0F2'
+  			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {

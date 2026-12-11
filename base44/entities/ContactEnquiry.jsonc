@@ -1,0 +1,69 @@
+{
+  "name": "ContactEnquiry",
+  "type": "object",
+  "description": "Enquiries submitted through the public contact form.",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Name supplied by the person enquiring."
+    },
+    "email": {
+      "type": "string",
+      "description": "Email address to reply to."
+    },
+    "company": {
+      "type": "string",
+      "description": "Optional company name."
+    },
+    "subject": {
+      "type": "string",
+      "description": "Short subject line."
+    },
+    "message": {
+      "type": "string",
+      "description": "The enquiry message."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "reviewed",
+        "closed"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "green"
+      ],
+      "default": "new",
+      "description": "Internal review state."
+    },
+    "source": {
+      "type": "string",
+      "description": "Where the enquiry came from."
+    }
+  },
+  "required": [
+    "name",
+    "email",
+    "message"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
