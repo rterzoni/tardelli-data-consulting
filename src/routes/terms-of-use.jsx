@@ -1,17 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import LegalPage from "@/components/site/LegalPage";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/terms-of-use")({
-  head: () => ({
-    meta: [
-      { title: "Terms of Use | Tardelli Data Consulting" },
-      {
-        name: "description",
-        content:
-          "Terms governing use of the Tardelli Data Consulting website and its content.",
-      },
-    ],
-  }),
+  // Draft pending legal review: noindex is applied by pageHead (see noindexPaths in site-config.js).
+  head: () =>
+    pageHead({
+      path: "/terms-of-use",
+      title: "Terms of Use | Tardelli Data Consulting",
+      description:
+        "Terms governing use of the Tardelli Data Consulting website and its content.",
+    }),
   component: TermsOfUsePage,
 });
 

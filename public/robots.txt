@@ -1,0 +1,7 @@
+# Tardelli Data Consulting — https://tardellidataconsulting.com
+# Legal pages are drafts pending review and carry a noindex tag.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://tardellidataconsulting.com/sitemap.xml

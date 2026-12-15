@@ -11,18 +11,17 @@ export default function ContactCta() {
             Start a conversation
           </p>
           <h2 className="mx-auto mt-4 max-w-2xl text-[1.5rem] font-semibold leading-[1.2] text-white sm:text-[1.9rem]">
-            Let's talk about what you're building.
+            Have a data or technology challenge?
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-[14px] leading-relaxed text-white/65">
-            Whether you need a data platform, an analytics capability or a digital product, we start
-            with a clear conversation about the problem.
+          <p className="mx-auto mt-4 max-w-xl text-[14px] leading-relaxed text-white/80">
+            Tell us what you are trying to achieve, and we can discuss a practical approach.
           </p>
           <Link
             to="/contact"
             className="mt-7 inline-flex items-center gap-2 rounded-lg bg-brand-green px-6 py-3 text-[13.5px] font-medium text-white transition-colors hover:bg-brand-greenDark"
           >
             Contact Tardelli
-            <ArrowRight size={15} />
+            <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </div>
       </Container>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import Container from "@/components/site/Container";
@@ -11,6 +11,20 @@ export default function SiteHeader() {
 
   const isActive = (to) => (to === "/" ? pathname === "/" : pathname.startsWith(to));
 
+  // Close the mobile menu on navigation and with the Escape key.
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   return (
     <header className="sticky top-0 z-50 border-b border-brand-line bg-white/90 backdrop-blur">
       <Container>
@@ -22,6 +36,7 @@ export default function SiteHeader() {
               <Link
                 key={item.to}
                 to={item.to}
+                aria-current={isActive(item.to) ? "page" : undefined}
                 className={`relative py-1 text-[13px] font-medium transition-colors ${
                   isActive(item.to) ? "text-brand-navy" : "text-brand-muted hover:text-brand-navy"
                 }`}
@@ -53,11 +68,12 @@ export default function SiteHeader() {
       {open && (
         <div id="site-mobile-nav" className="border-t border-brand-line bg-white lg:hidden">
           <Container>
-            <nav aria-label="Mobile" className="grid gap-0.5 py-4">
+            <nav aria-label="Primary (mobile)" className="grid gap-0.5 py-4">
               {navLinks.map((item) => (
                 <Link
                   key={item.to}
                   to={item.to}
+                  aria-current={isActive(item.to) ? "page" : undefined}
                   onClick={() => setOpen(false)}
                   className={`rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                     isActive(item.to)

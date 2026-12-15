@@ -1,71 +1,69 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Check } from "lucide-react";
 import Container from "@/components/site/Container";
-import InfoCard from "@/components/site/InfoCard";
 import PageHero from "@/components/site/PageHero";
 import SectionHeading from "@/components/site/SectionHeading";
 import ContactCta from "@/components/site/ContactCta";
-import { company, values } from "@/lib/site-config";
+import { approach, company } from "@/lib/site-config";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About Us | Tardelli Data Consulting" },
-      {
-        name: "description",
-        content:
-          "Tardelli is an Australian technology consulting and digital product development company based in Brisbane, working across data engineering, analytics, cloud platforms and applied AI.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/about",
+      title: "About | Tardelli Data Consulting",
+      description:
+        "Tardelli Data Consulting Pty Ltd is a director-led Australian technology business in Brisbane specialising in data engineering, analytics, cloud data platforms and business intelligence.",
+    }),
   component: AboutPage,
 });
 
 const FACTS = [
-  { label: "Based in", value: "Brisbane, Queensland, Australia" },
-  { label: "Focus", value: "Data, analytics, AI and digital products" },
-  { label: "Operating model", value: "Consulting, products and research" },
-  { label: "Engagements", value: "Advisory, delivery and product build" },
+  { label: "Legal name", value: company.name },
+  { label: "Based in", value: company.location },
+  { label: "Focus", value: "Data engineering, analytics, cloud data platforms and BI" },
+  { label: "Areas of work", value: "Consulting, digital products, AI & innovation" },
 ];
 
 function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About us"
+        eyebrow="About"
         title="An Australian technology company built around data."
-        intro={`${company.name} works with organisations that need their data and software to be dependable, not just present. We combine consulting delivery with our own product development.`}
+        intro="Based in Brisbane, Tardelli combines hands-on technology consulting with a product development mindset."
       />
 
-      <section className="py-14 sm:py-20">
+      <section aria-labelledby="who-we-are" className="py-14 sm:py-20">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-14">
             <div>
-              <SectionHeading eyebrow="Who we are" title="Consulting discipline, product mindset." />
+              <SectionHeading id="who-we-are" eyebrow="Who we are" title="Director-led, hands-on and practical." />
               <div className="mt-5 space-y-4 text-[14px] leading-relaxed text-brand-muted">
                 <p>
-                  Tardelli was established to close the gap between data strategy and the systems
-                  that actually run in production. Much of the industry produces analysis that never
-                  reaches a decision, or platforms that cannot be maintained once the project ends.
-                  We work to avoid both.
+                  {company.name} is a director-led Australian technology business specialising in data
+                  engineering, analytics, cloud data platforms and business intelligence. Our approach
+                  brings together technical delivery, operational reliability and the practical needs
+                  of organisations that depend on their data.
                 </p>
                 <p>
-                  Our teams cover data engineering, business intelligence, cloud platforms,
-                  architecture and governance, alongside software engineering and applied AI. That
-                  breadth means a single engagement can move from architecture through to a working,
-                  supported solution.
+                  Our consulting experience includes enterprise data environments and public-sector
+                  technology delivery, where maintainability, accountability and clear ownership
+                  matter. We focus on solutions that can be understood, supported and improved after
+                  the initial delivery.
                 </p>
                 <p>
-                  We also design and build our own digital products. That work keeps our engineering
-                  practice current and holds us to the same standards we apply for clients: clear
-                  ownership, measured performance and long-term maintainability.
+                  Alongside consulting, we develop digital products and explore practical applications
+                  of artificial intelligence. This combination helps us continually refine our
+                  engineering practices and explore new ways of creating value through technology.
                 </p>
               </div>
             </div>
 
             <div className="rounded-xl border border-brand-line bg-brand-paper p-6">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-navy">
+              <h2 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-navy">
                 At a glance
-              </p>
+              </h2>
               <dl className="mt-5 space-y-4">
                 {FACTS.map((fact) => (
                   <div key={fact.label} className="border-b border-brand-line pb-4 last:border-0 last:pb-0">
@@ -81,24 +79,30 @@ function AboutPage() {
         </Container>
       </section>
 
-      <section className="border-y border-brand-line bg-brand-paper py-14 sm:py-20">
+      <section aria-labelledby="our-approach" className="border-y border-brand-line bg-brand-paper py-14 sm:py-20">
+        <Container>
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-14">
+            <SectionHeading id="our-approach" eyebrow="How we think" title="Our approach." />
+            <ul className="space-y-3">
+              {approach.map((item) => (
+                <li key={item} className="flex gap-3 rounded-xl border border-brand-line bg-white p-4">
+                  <Check size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-brand-green" />
+                  <span className="text-[13.5px] leading-relaxed text-brand-muted">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="technical-leadership" className="py-14 sm:py-20">
         <Container>
           <SectionHeading
-            align="center"
-            eyebrow="What we stand for"
-            title="Values that shape the work"
-            intro="These are the standards we hold ourselves to on every engagement, including the ones nobody sees."
+            id="technical-leadership"
+            eyebrow="Leadership"
+            title="Technical leadership."
+            intro="Tardelli's consulting practice is led by its director, with hands-on experience across data engineering, business intelligence, cloud data platforms and production operations."
           />
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {values.map((value) => (
-              <InfoCard
-                key={value.title}
-                icon={value.icon}
-                title={value.title}
-                description={value.description}
-              />
-            ))}
-          </div>
         </Container>
       </section>
 

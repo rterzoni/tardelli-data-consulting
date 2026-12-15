@@ -12,13 +12,13 @@ export default function FeaturedProducts() {
         <SectionHeading
           align="center"
           eyebrow="Digital products"
-          title="Beyond consulting. Building products."
-          intro="Our own platforms, designed and engineered in-house, applying the same standards we bring to client work."
+          title="Beyond consulting."
+          intro="Our product development work brings together data, software and applied AI to address distinct user needs. Explore the products currently in development."
         />
 
         <div className="mt-10 grid gap-4 md:grid-cols-2">
           {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <ProductCard key={product.id} product={product} headingLevel="h3" />
           ))}
         </div>
 
@@ -28,7 +28,7 @@ export default function FeaturedProducts() {
             className="inline-flex items-center gap-1.5 text-[13px] font-medium text-brand-navy transition-colors hover:text-brand-green"
           >
             View digital products
-            <ArrowRight size={15} />
+            <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </div>
       </Container>

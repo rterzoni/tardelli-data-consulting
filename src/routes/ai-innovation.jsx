@@ -4,75 +4,61 @@ import InfoCard from "@/components/site/InfoCard";
 import PageHero from "@/components/site/PageHero";
 import SectionHeading from "@/components/site/SectionHeading";
 import ContactCta from "@/components/site/ContactCta";
-import { innovationAreas } from "@/lib/site-config";
+import { aiPrinciples, innovationAreas } from "@/lib/site-config";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/ai-innovation")({
-  head: () => ({
-    meta: [
-      { title: "AI & Innovation | Tardelli Data Consulting" },
-      {
-        name: "description",
-        content:
-          "Applied artificial intelligence, intelligent automation, multi-agent orchestration and responsible AI development from Tardelli in Brisbane.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/ai-innovation",
+      title: "AI & Innovation | Tardelli Data Consulting",
+      description:
+        "Tardelli's research and development interests in applied AI, intelligent automation, multi-agent orchestration, knowledge management and responsible AI.",
+    }),
   component: AiInnovationPage,
 });
-
-const PRINCIPLES = [
-  "Human oversight stays in the workflow wherever an outcome carries real consequence.",
-  "Models are evaluated against representative cases before they reach production.",
-  "Personal and sensitive information is minimised, protected and never used without a clear basis.",
-  "Every AI capability has an owner, a purpose and a way to be switched off.",
-];
 
 function AiInnovationPage() {
   return (
     <>
       <PageHero
         eyebrow="AI & innovation"
-        title="Intelligence applied where it earns its place."
-        intro="We treat artificial intelligence as an engineering discipline. That means defined problems, measured outcomes, visible limits and accountable ownership, rather than novelty for its own sake."
+        title="Applied intelligence, engineered responsibly."
+        intro="We explore how artificial intelligence and automation can improve the way people work with information, software and complex processes."
       />
 
-      <section className="py-14 sm:py-20">
+      <section aria-labelledby="focus-areas" className="py-14 sm:py-20">
         <Container>
-          <SectionHeading eyebrow="Focus areas" title="Where we apply AI" />
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <SectionHeading
+            id="focus-areas"
+            eyebrow="Research and development"
+            title="Focus areas"
+            intro="These are research and development interests and capabilities. They do not describe commercially available products or internal tooling."
+          />
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {innovationAreas.map((area) => (
-              <InfoCard
-                key={area.title}
-                icon={area.icon}
-                title={area.title}
-                description={area.description}
-              />
+              <li key={area.title}>
+                <InfoCard icon={area.icon} title={area.title} description={area.description} />
+              </li>
             ))}
-          </div>
+          </ul>
         </Container>
       </section>
 
-      <section className="border-y border-brand-line bg-brand-paper py-14 sm:py-20">
+      <section aria-labelledby="principles" className="border-y border-brand-line bg-brand-paper py-14 sm:py-20">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-14">
-            <SectionHeading
-              eyebrow="Responsible development"
-              title="Guardrails before features"
-              intro="Capability is not the constraint. Trust is. These are the commitments we hold to when building with AI."
-            />
-            <ul className="space-y-4">
-              {PRINCIPLES.map((principle, index) => (
-                <li
-                  key={principle}
-                  className="flex gap-4 rounded-xl border border-brand-line bg-white p-4"
-                >
-                  <span className="font-heading text-[11px] font-semibold tracking-[0.16em] text-brand-gold">
+            <SectionHeading id="principles" eyebrow="Responsible development" title="Our development principles." />
+            <ol className="space-y-3">
+              {aiPrinciples.map((principle, index) => (
+                <li key={principle} className="flex gap-4 rounded-xl border border-brand-line bg-white p-4">
+                  <span aria-hidden="true" className="font-heading text-[11px] font-semibold tracking-[0.16em] text-brand-navy">
                     0{index + 1}
                   </span>
-                  <p className="text-[13px] leading-relaxed text-brand-muted">{principle}</p>
+                  <p className="text-[13.5px] leading-relaxed text-brand-muted">{principle}</p>
                 </li>
               ))}
-            </ul>
+            </ol>
           </div>
         </Container>
       </section>

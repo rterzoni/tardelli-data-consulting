@@ -2,16 +2,25 @@ import { Link } from "@tanstack/react-router";
 import { Github, Linkedin, Twitter } from "lucide-react";
 import Container from "@/components/site/Container";
 import Logo from "@/components/site/Logo";
-import { company, legalLinks, navLinks, social } from "@/lib/site-config";
+import { company, legalLinks, navLinks, safeEmail, safeExternalUrl, social } from "@/lib/site-config";
 
 const socialItems = [
-  { key: "linkedin", label: "LinkedIn", icon: Linkedin, href: social.linkedin },
-  { key: "github", label: "GitHub", icon: Github, href: social.github },
-  { key: "x", label: "X", icon: Twitter, href: social.x },
+  { key: "linkedin", label: "LinkedIn", icon: Linkedin, href: safeExternalUrl(social.linkedin) },
+  { key: "github", label: "GitHub", icon: Github, href: safeExternalUrl(social.github) },
+  { key: "x", label: "X", icon: Twitter, href: safeExternalUrl(social.x) },
 ].filter((item) => Boolean(item.href));
 
+// Identifiers and email render only once the owner has verified them (empty values are hidden).
+const identifiers = [
+  company.abn && `ABN ${company.abn}`,
+  company.acn && `ACN ${company.acn}`,
+].filter(Boolean);
+const email = safeEmail(company.email);
+
 export default function SiteFooter() {
-  const year = new Date().getFullYear();
+  const year = new Intl.DateTimeFormat("en-AU", { year: "numeric", timeZone: "Australia/Brisbane" }).format(
+    new Date(),
+  );
 
   return (
     <footer className="border-t border-brand-line bg-white">
@@ -20,14 +29,24 @@ export default function SiteFooter() {
           <div>
             <Logo />
             <p className="mt-5 max-w-xs text-[13px] leading-relaxed text-brand-muted">
-              {company.description}
+              {company.tagline}
             </p>
+            <address className="mt-4 text-[12.5px] not-italic leading-relaxed text-brand-muted">
+              <span className="block font-medium text-brand-navy">{company.name}</span>
+              <span className="block">{company.location}</span>
+              {identifiers.length > 0 && <span className="block">{identifiers.join(" · ")}</span>}
+              {email && (
+                <a href={`mailto:${email}`} className="block text-brand-green hover:text-brand-greenDark">
+                  {email}
+                </a>
+              )}
+            </address>
           </div>
 
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-navy">
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-navy">
               Company
-            </p>
+            </h2>
             <ul className="mt-4 space-y-2.5">
               {navLinks.map((item) => (
                 <li key={item.to}>
@@ -43,9 +62,9 @@ export default function SiteFooter() {
           </div>
 
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-navy">
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-navy">
               Legal
-            </p>
+            </h2>
             <ul className="mt-4 space-y-2.5">
               {legalLinks.map((item) => (
                 <li key={item.to}>
@@ -81,9 +100,7 @@ export default function SiteFooter() {
           <p>
             © {year} {company.name}. All rights reserved.
           </p>
-          <p className="text-brand-muted/85">
-            {company.city}, {company.region}, {company.country}
-          </p>
+          <p className="text-brand-muted">{company.location}</p>
         </div>
       </Container>
     </footer>

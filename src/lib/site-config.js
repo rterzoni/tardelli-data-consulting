@@ -7,25 +7,22 @@ import {
   Code2,
   Server,
   ShieldCheck,
-  Workflow,
   Layers,
   Compass,
   BookOpen,
   Globe,
   Cpu,
+  Workflow,
   Bot,
   Search,
-  Scale,
-  Sparkles,
-  Building2,
   TrendingUp,
-  Target,
-  Lock,
+  Scale,
 } from "lucide-react";
 
 /**
  * Centralised company information.
- * Empty values are intentionally hidden across the site until verified.
+ * Empty values are intentionally hidden across the site until the owner verifies them.
+ * Never fill these with placeholders: an empty value renders nothing.
  */
 export const company = {
   name: "Tardelli Data Consulting Pty Ltd",
@@ -33,19 +30,39 @@ export const company = {
   descriptor: "Data Consulting",
   tagline: "Engineering Data. Building Intelligence. Creating Solutions.",
   description:
-    "Tardelli is an Australian technology consulting and digital product development company focused on transforming complex challenges into reliable, intelligent and scalable solutions.",
+    "Tardelli Data Consulting is an Australian technology consultancy and digital product development company. We help organisations build reliable data platforms, turn information into actionable insight, and develop practical software solutions.",
   location: "Brisbane, Queensland, Australia",
   city: "Brisbane",
   region: "Queensland",
   country: "Australia",
-  // Swap in the final logo file when available; the built-in mark is used otherwise.
+  // Owner-approved logo asset. Until it is supplied, the built-in placeholder mark is used.
   logoUrl: "",
-  // Publish only once verified.
+  // Publish only once verified and monitored (owner decision).
   email: "",
   phone: "",
+  // Publish only once confirmed against ABN Lookup / ASIC (owner decision).
   abn: "",
   acn: "",
-  address: "",
+};
+
+/**
+ * Canonical public origin. Confirm with the owner and the production redirect configuration.
+ * No trailing slash.
+ */
+export const site = {
+  origin: "https://tardellidataconsulting.com",
+  locale: "en_AU",
+  lang: "en-AU",
+};
+
+/**
+ * Contact channel gate (brief section 5, P0).
+ * The online form stays OFF until the owner has verified: deployed ContactEnquiry access rules,
+ * anti-abuse controls, a monitored notification workflow and a reviewed privacy policy.
+ * This flag is enforced on the server in src/lib/server-fns.js, not only in the page.
+ */
+export const contactChannels = {
+  formEnabled: false,
 };
 
 export const social = {
@@ -56,7 +73,7 @@ export const social = {
 
 export const navLinks = [
   { label: "Home", to: "/" },
-  { label: "About Us", to: "/about" },
+  { label: "About", to: "/about" },
   { label: "Consulting Services", to: "/consulting-services" },
   { label: "Digital Products", to: "/digital-products" },
   { label: "AI & Innovation", to: "/ai-innovation" },
@@ -68,238 +85,307 @@ export const legalLinks = [
   { label: "Terms of Use", to: "/terms-of-use" },
 ];
 
+/**
+ * Pages excluded from indexing while their content is a draft pending review.
+ * Kept in one place so page metadata and the sitemap agree (see tests/site-config.test.js).
+ */
+export const noindexPaths = ["/privacy-policy", "/terms-of-use"];
+
+/** Returns the URL only if it is a valid absolute https URL; otherwise an empty string. */
+export function safeExternalUrl(value) {
+  if (typeof value !== "string" || value.trim() === "") return "";
+  try {
+    const url = new URL(value.trim());
+    return url.protocol === "https:" && url.hostname.includes(".") ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
+/** Valid email (simple shape check) or empty string. */
+export function safeEmail(value) {
+  if (typeof value !== "string") return "";
+  const trimmed = value.trim();
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed) ? trimmed : "";
+}
+
 export const capabilities = [
   {
-    title: "Data Engineering",
+    title: "Data engineering",
     icon: Database,
     description:
-      "Pipelines, modelling and integration that turn fragmented sources into trusted, production-grade data.",
+      "Design and improve data ingestion, integration, transformation and modelling for reliable analytical workloads.",
   },
   {
-    title: "Business Intelligence & Analytics",
+    title: "Business intelligence & analytics",
     icon: BarChart3,
     description:
-      "Semantic models, reporting and analytics that give decision-makers a single, dependable view.",
+      "Build semantic models, reporting and analytical experiences that help teams make informed decisions.",
   },
   {
-    title: "Microsoft Fabric & Cloud Platforms",
+    title: "Microsoft Fabric & Azure",
     icon: Cloud,
     description:
-      "Modern data platforms on Microsoft Fabric, Azure and cloud-native services, designed for scale.",
+      "Design and support cloud data platforms using Microsoft technologies, with attention to reliability and maintainability.",
   },
   {
-    title: "Data Architecture & Governance",
+    title: "Architecture & governance",
     icon: Network,
     description:
-      "Target-state architecture, standards and stewardship that keep data consistent and documented.",
+      "Establish clear data ownership, architecture patterns, quality controls and operating practices.",
   },
   {
-    title: "Artificial Intelligence & Automation",
+    title: "Applied AI & automation",
     icon: BrainCircuit,
     description:
-      "Applied AI and automation that reduce manual effort and embed intelligence into everyday processes.",
+      "Explore targeted automation and AI capabilities with appropriate validation and human oversight.",
   },
   {
-    title: "Software & Digital Product Development",
+    title: "Digital product development",
     icon: Code2,
-    description:
-      "End-to-end delivery of internal tools and commercial products, from discovery through to release.",
+    description: "Design and develop software products that address real user needs.",
   },
 ];
 
 export const businessAreas = [
   {
     index: "01",
-    name: "Tardelli Consulting",
+    name: "Consulting",
     to: "/consulting-services",
-    summary:
-      "Enterprise data, analytics and platform consulting for organisations that need dependable delivery.",
-    items: ["Data platforms", "Analytics & BI", "Architecture & governance"],
+    summary: "Enterprise data platforms, analytics and technical delivery.",
   },
   {
     index: "02",
-    name: "Tardelli Digital Products",
+    name: "Digital products",
     to: "/digital-products",
     summary:
-      "Software products designed, engineered and maintained in-house for specific audiences and needs.",
-    items: ["Product design", "Application engineering", "Ongoing development"],
+      "Purpose-built applications developed through an ongoing product development practice.",
   },
   {
     index: "03",
-    name: "Tardelli AI & Innovation",
+    name: "AI & innovation",
     to: "/ai-innovation",
-    summary:
-      "Research and development in applied AI, intelligent automation and data-driven intelligence.",
-    items: ["Applied AI", "Intelligent automation", "Responsible development"],
+    summary: "Applied research into automation, intelligence and responsible AI engineering.",
   },
 ];
 
+/** Consulting services. Outputs are illustrative, not promised deliverables. */
 export const services = [
   {
     title: "Enterprise Data Engineering",
     icon: Database,
-    description:
-      "Design and delivery of batch and streaming pipelines, ingestion frameworks and dimensional models that make enterprise data usable at scale.",
+    addresses: "Fragmented or unreliable datasets.",
+    capabilities:
+      "Ingestion, ETL/ELT, integration, orchestration, data quality and dimensional modelling.",
+    outputs: "Documented pipelines, curated data layers, validation and monitoring.",
   },
   {
     title: "Microsoft Fabric",
     icon: Layers,
-    description:
-      "End-to-end Fabric implementations covering lakehouse architecture, OneLake modelling, pipelines, semantic models and workspace governance.",
+    addresses: "Modernising analytics workloads in a unified platform.",
+    capabilities:
+      "Lakehouse, Warehouse, OneLake, notebooks, pipelines, semantic models and operational practices.",
+    outputs: "Platform designs, implementation patterns and support documentation.",
   },
   {
     title: "Azure Data Solutions",
     icon: Cloud,
-    description:
-      "Azure Data Factory, Synapse, Databricks and storage architecture, engineered for reliability, observability and cost efficiency.",
+    addresses: "Cloud-native data integration and storage.",
+    capabilities: "Architecture, integration, workload design and security considerations.",
+    outputs: "Solution designs and maintainable integration components.",
   },
   {
-    title: "Business Intelligence and Power BI",
+    title: "Business Intelligence & Power BI",
     icon: BarChart3,
-    description:
-      "Semantic modelling, DAX, report design and BI operating models that turn reporting into a dependable decision tool.",
+    addresses: "Inconsistent reporting and decision support.",
+    capabilities:
+      "Semantic modelling, DAX, dashboards, reporting standards and performance optimisation.",
+    outputs: "Reusable semantic models and business-facing reports.",
   },
   {
     title: "Data Architecture",
     icon: Network,
-    description:
-      "Target-state architecture, integration patterns and platform blueprints aligned to business capability and long-term maintainability.",
+    addresses: "Aligning technical patterns with business requirements.",
+    capabilities:
+      "Integration patterns, data modelling, target-state design and architectural decisions.",
+    outputs: "Architecture diagrams, design records and implementation guidance.",
   },
   {
     title: "Data Governance",
     icon: ShieldCheck,
-    description:
-      "Metadata, lineage, data quality, ownership and policy frameworks that make data trustworthy and auditable.",
+    addresses: "Improving trust and accountability in data.",
+    capabilities: "Ownership, metadata, lineage, data quality and governance responsibilities.",
+    outputs: "Governance models, standards and role definitions.",
   },
   {
     title: "Data Platform Operations",
     icon: Server,
-    description:
-      "Monitoring, release management, performance tuning and support for production data platforms and their consumers.",
+    addresses: "Supporting production reliability.",
+    capabilities:
+      "Monitoring, incident response practices, release management, operational readiness and transition to BAU.",
+    outputs: "Runbooks, support processes, monitoring designs and handover criteria.",
   },
   {
     title: "Technology Consulting",
     icon: Compass,
-    description:
-      "Advisory engagements covering strategy, platform selection, delivery assurance and technical due diligence.",
+    addresses: "Clarifying scope and technology decisions.",
+    capabilities: "Discovery, design assessment, technical advisory and delivery planning.",
+    outputs: "Recommendations, options analysis and prioritised next steps.",
   },
+];
+
+export const engagementPhases = [
+  {
+    step: "01",
+    title: "Discovery",
+    description:
+      "We clarify the business problem, the people involved and the constraints before selecting technology.",
+  },
+  {
+    step: "02",
+    title: "Design",
+    description:
+      "We agree an architecture and delivery approach that fits the problem and can be supported afterwards.",
+  },
+  {
+    step: "03",
+    title: "Delivery",
+    description:
+      "We build incrementally, with testing and documentation alongside the working solution.",
+  },
+  {
+    step: "04",
+    title: "Operational readiness",
+    description:
+      "We prepare monitoring, runbooks and handover so the solution can be run and improved over time.",
+  },
+];
+
+export const approach = [
+  "Understand the business problem before selecting technology.",
+  "Build for reliability, maintainability and clear ownership.",
+  "Use evidence, testing and documentation to support decisions.",
+  "Treat privacy, security and responsible use of AI as design considerations.",
+  "Communicate limitations and trade-offs openly.",
 ];
 
 export const innovationAreas = [
   {
-    title: "AI-powered applications",
+    title: "AI-enabled applications",
     icon: Cpu,
-    description:
-      "Product and internal tooling that puts models to work inside real business workflows, with clear guardrails and measurable outcomes.",
+    description: "Integrating AI into targeted user workflows with clear boundaries.",
   },
   {
     title: "Intelligent automation",
     icon: Workflow,
-    description:
-      "Automation of repetitive, rules-heavy processes, combining orchestration, document understanding and human review where it matters.",
+    description: "Reducing repetitive work while preserving appropriate human decisions.",
   },
   {
-    title: "Multi-agent AI orchestration",
+    title: "Multi-agent orchestration",
     icon: Bot,
-    description:
-      "Patterns for coordinating specialised agents across complex tasks, with traceability, bounded scope and controlled hand-offs.",
+    description: "Exploring coordination of specialised agents, controlled hand-offs and review.",
   },
   {
     title: "Knowledge management",
     icon: Search,
-    description:
-      "Retrieval and knowledge systems that make organisational information searchable, current and attributable.",
+    description: "Making information easier to retrieve, organise and trace.",
   },
   {
     title: "Data-driven intelligence",
     icon: TrendingUp,
-    description:
-      "Analytical products that combine structured indicators with unstructured signals to support situational awareness.",
+    description: "Connecting structured indicators and contextual information.",
   },
   {
-    title: "Responsible AI development",
+    title: "Responsible AI",
     icon: Scale,
-    description:
-      "Evaluation, privacy, transparency and human oversight built into the way we design and ship AI features.",
+    description: "Evaluation, transparency, privacy, security and human oversight.",
   },
 ];
 
-export const values = [
-  {
-    title: "Technical excellence",
-    icon: Target,
-    description:
-      "Engineering quality as the baseline: clear architecture, tested delivery and solutions built to be maintained.",
-  },
-  {
-    title: "Integrity",
-    icon: Scale,
-    description:
-      "Honest assessments, including when the right answer is to change direction or do less.",
-  },
-  {
-    title: "Reliability",
-    icon: ShieldCheck,
-    description:
-      "Committing to what we can deliver, communicating early and treating production stability as shared.",
-  },
-  {
-    title: "Continuous innovation",
-    icon: Sparkles,
-    description:
-      "Keeping pace with a fast-moving landscape and applying new capability only where it earns its place.",
-  },
-  {
-    title: "Responsible technology",
-    icon: Lock,
-    description:
-      "Privacy, security and human oversight treated as design considerations, not additions at the end.",
-  },
-  {
-    title: "Long-term value creation",
-    icon: Building2,
-    description:
-      "Building assets an organisation can own, extend and rely on long after an engagement ends.",
-  },
+export const aiPrinciples = [
+  "Start with a defined problem.",
+  "Use the smallest appropriate solution.",
+  "Distinguish facts from model-generated suggestions.",
+  "Evaluate failure modes.",
+  "Keep sensitive data protected.",
+  "Retain human oversight for consequential decisions.",
 ];
 
 /**
- * Product portfolio. Website, App Store and Google Play links stay hidden until configured.
+ * Product portfolio.
+ * Website, support, privacy and store links stay empty (and hidden) until the owner confirms
+ * them and a public HTTPS check passes. Candidate URLs are recorded in
+ * docs/TARDELLI_WEBSITE_V1_IMPLEMENTATION_REPORT.md, not here.
+ * No app-store links before public launch.
  */
 export const products = [
   {
     id: "identidade-crista",
     name: "Identidade Cristã",
-    tagline: "Faith, identity & reflection",
+    tagline: "Faith, identity and spiritual growth",
     description:
-      "A digital platform for Christian education, personal reflection, identity and spiritual development, supporting structured study and long-term personal growth.",
+      "A Christian education and personal reflection platform designed to support structured learning, exploration of biblical principles and ongoing spiritual development. It brings together educational resources and guided self-reflection tools in a digital experience.",
+    audience:
+      "Individuals, families and Christian communities seeking educational and reflective resources.",
+    areas: [
+      "Biblical learning",
+      "Guided reflection",
+      "Personal and spiritual development",
+      "Structured educational content",
+    ],
+    scope:
+      "Identidade Cristã provides educational and self-reflection tools. It does not provide medical, psychological or spiritual diagnoses and is not a substitute for qualified professional support.",
     theme: "identidade",
     icon: BookOpen,
     status: "In development",
     websiteUrl: "",
+    supportUrl: "",
+    privacyUrl: "",
     appStoreUrl: "",
     googlePlayUrl: "",
   },
   {
     id: "global-insight",
     name: "Global Insight",
-    tagline: "Global intelligence & analytics",
+    tagline: "Global events, context and emerging risks",
     description:
-      "A data-driven intelligence platform focused on global events, geopolitical developments, economic indicators and emerging risks, brought into a single analytical view.",
+      "A data-driven intelligence platform designed to organise information about global events, geopolitical developments, economic indicators and emerging risks, helping users explore context, sources and relationships.",
+    audience: "People seeking structured situational awareness and research context.",
+    areas: [
+      "Event monitoring",
+      "Source transparency",
+      "Contextual analysis",
+      "Risk exploration",
+    ],
+    scope:
+      "Global Insight is for informational and research purposes only. It is not financial advice, not a prediction guarantee and not an emergency alert service.",
     theme: "insight",
     icon: Globe,
     status: "In development",
     websiteUrl: "",
+    supportUrl: "",
+    privacyUrl: "",
     appStoreUrl: "",
     googlePlayUrl: "",
   },
 ];
 
+/** Product links that may be shown: verified https only, empty values dropped. */
+export function productLinks(product) {
+  return [
+    { kind: "website", label: "Visit website", href: safeExternalUrl(product.websiteUrl) },
+    { kind: "support", label: "Support", href: safeExternalUrl(product.supportUrl) },
+    { kind: "privacy", label: "Privacy policy", href: safeExternalUrl(product.privacyUrl) },
+    { kind: "store", label: "App Store", href: safeExternalUrl(product.appStoreUrl) },
+    { kind: "store", label: "Google Play", href: safeExternalUrl(product.googlePlayUrl) },
+  ].filter((link) => link.href);
+}
+
 export const contactCopy = {
   intro:
-    "Tell us about the platform, product or problem you are working on. We will respond with a clear view of how we can help.",
-  formNote:
-    "Enquiries submitted here are received and reviewed directly by the Tardelli team.",
-  detailsPending:
-    "Direct contact details and company registration information will be published here once verified.",
+    "Tell us about your data platform, analytical challenge or technology project. We can discuss the context and a practical next step.",
+  channelsPending: "Our online contact channels are being configured.",
+  formPrivacyNote:
+    "We use the details you submit only to respond to your enquiry. Please do not send passwords, credentials, sensitive personal information or confidential client data.",
+  formSuccess: "Your enquiry has been received.",
 };
