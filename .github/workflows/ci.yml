@@ -1,0 +1,28 @@
+# Proposed CI for rterzoni/tardelli-data-consulting (P4-AC11), copied to
+# .github/workflows/ci.yml only through the owner-authorized entry PR (P4 entry guide §5 step 4).
+# Read-only token, no secrets, no deployment. The job name `build` is the required check.
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run build
