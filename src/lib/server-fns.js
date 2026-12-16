@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { assertContactFormEnabled } from "@/lib/contact-gate";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -12,9 +13,23 @@ const enquirySchema = z.object({
   website: z.string().max(200).optional().default(""),
 });
 
+/**
+ * Public contact form submission.
+ * Gated server-side: while the form is disabled (default, see contactChannels in site-config.js)
+ * the handler refuses every call before validating input or touching Base44, so calling the
+ * endpoint directly cannot create records. Direct SDK writes are blocked separately by the
+ * admin-only create rule in base44/entities/ContactEnquiry.jsonc.
+ * Before enabling: an approved, restricted ingestion path, rate limiting and a monitored
+ * notification workflow are required (docs/TARDELLI_WEBSITE_V1_IMPLEMENTATION_BRIEF.md §5).
+ */
 export const submitContactEnquiry = createServerFn({ method: "POST" })
-  .validator((data) => enquirySchema.parse(data))
+  .validator((data) => {
+    assertContactFormEnabled();
+    return enquirySchema.parse(data);
+  })
   .handler(async ({ data, context }) => {
+    assertContactFormEnabled();
+
     // Honeypot field: real visitors never fill it in.
     if (data.website) {
       return { received: true };
@@ -28,8 +43,6 @@ export const submitContactEnquiry = createServerFn({ method: "POST" })
       company: data.company || "",
       subject: data.subject || "Website enquiry",
       message: data.message,
-      status: "new",
-      source: "website",
     });
 
     return { received: true };

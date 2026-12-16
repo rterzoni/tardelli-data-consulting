@@ -10,9 +10,8 @@ export default function BusinessAreas() {
       <Container>
         <SectionHeading
           align="center"
-          eyebrow="How we work"
-          title="Three areas of practice"
-          intro="Consulting, products and innovation operate as connected disciplines. Each can stand alone, and together they compound."
+          eyebrow="What we do"
+          title="Three complementary areas of work."
         />
 
         <div className="mt-10 grid gap-4 md:grid-cols-3">
@@ -30,8 +29,9 @@ export default function BusinessAreas() {
                 {area.summary}
               </p>
               <span className="mt-5 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-brand-green">
-                Learn more
+                Learn more<span className="sr-only"> about {area.name.toLowerCase()}</span>
                 <ArrowRight
+                  aria-hidden="true"
                   size={14}
                   className="transition-transform duration-200 group-hover:translate-x-0.5"
                 />

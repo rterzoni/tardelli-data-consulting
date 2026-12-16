@@ -9,26 +9,26 @@ export default function Capabilities() {
         <SectionHeading
           align="center"
           eyebrow="Capabilities"
-          title="Our core capabilities"
-          intro="A single team covering the full path from raw data to working intelligence, so strategy, engineering and delivery stay joined up."
+          title="From data to dependable decisions."
+          intro="A modern data platform should be more than a collection of tools. It should connect business needs, dependable engineering and the operational practices required to keep information useful over time."
         />
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {capabilities.map(({ title, description, icon: Icon }) => (
-            <div
+            <li
               key={title}
               className="group rounded-xl border border-brand-line bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-green/35 hover:shadow-[0_24px_48px_-36px_rgba(9,36,62,0.55)]"
             >
               <span className="inline-grid h-11 w-11 place-items-center rounded-lg bg-brand-greenSoft text-brand-green">
-                <Icon size={20} strokeWidth={1.7} />
+                <Icon size={20} strokeWidth={1.7} aria-hidden="true" />
               </span>
               <h3 className="mt-5 text-[14.5px] font-semibold leading-snug text-brand-navy">
                 {title}
               </h3>
               <p className="mt-2 text-[13px] leading-relaxed text-brand-muted">{description}</p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </Container>
     </section>
   );

@@ -3,6 +3,7 @@ import { DefaultCatchBoundary } from "@/components/DefaultCatchBoundary";
 import { NotFound } from "@/components/NotFound";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/AuthContext";
+import { company, site } from "@/lib/site-config";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import { Base44Scripts } from "base44:document";
@@ -15,7 +16,8 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Tardelli Data Consulting" },
-      { name: "description", content: "Tardelli is an Australian technology consulting and digital product development company engineering data platforms, analytics and applied AI." },
+      { name: "description", content: company.description },
+      { name: "theme-color", content: "#09243E" },
     ],
     // No icon link: the platform adds the app's logo when serving.
     links: [
@@ -38,8 +40,11 @@ function RootComponent() {
   return (
     <AuthProvider>
       <div className="flex min-h-screen flex-col bg-white">
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <SiteHeader />
-        <main className="flex-1">
+        <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
           <Outlet />
         </main>
         <SiteFooter />
@@ -52,7 +57,7 @@ function RootComponent() {
 // The document. There is no index.html: the server renders <html> from here.
 function RootDocument({ children }) {
   return (
-    <html lang="en">
+    <html lang={site.lang}>
       <head>
         <HeadContent />
       </head>
