@@ -2,7 +2,15 @@ import { Link } from "@tanstack/react-router";
 import { Github, Linkedin, Twitter } from "lucide-react";
 import Container from "@/components/site/Container";
 import Logo from "@/components/site/Logo";
-import { company, legalLinks, navLinks, safeEmail, safeExternalUrl, social } from "@/lib/site-config";
+import {
+  company,
+  companyIdentifiers,
+  legalLinks,
+  navLinks,
+  safeEmail,
+  safeExternalUrl,
+  social,
+} from "@/lib/site-config";
 
 const socialItems = [
   { key: "linkedin", label: "LinkedIn", icon: Linkedin, href: safeExternalUrl(social.linkedin) },
@@ -10,11 +18,8 @@ const socialItems = [
   { key: "x", label: "X", icon: Twitter, href: safeExternalUrl(social.x) },
 ].filter((item) => Boolean(item.href));
 
-// Identifiers and email render only once the owner has verified them (empty values are hidden).
-const identifiers = [
-  company.abn && `ABN ${company.abn}`,
-  company.acn && `ACN ${company.acn}`,
-].filter(Boolean);
+// Identifiers and email render only when set and well formed (empty values are hidden).
+const identifiers = companyIdentifiers(company);
 const email = safeEmail(company.email);
 
 export default function SiteFooter() {
