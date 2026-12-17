@@ -21,6 +21,7 @@ export default {
   				green: '#008854',
   				greenDark: '#007247',
   				greenSoft: '#E9F4EF',
+  				mint: '#3EE08A',
   				gold: '#EFB529',
   				goldSoft: '#FDF4E0',
   				red: '#B42318',

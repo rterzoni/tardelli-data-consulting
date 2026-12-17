@@ -35,14 +35,27 @@ export const company = {
   city: "Brisbane",
   region: "Queensland",
   country: "Australia",
-  // Owner-approved logo asset. Until it is supplied, the built-in placeholder mark is used.
-  logoUrl: "",
-  // Publish only once verified and monitored (owner decision).
-  email: "",
+  // Owner-approved horizontal logo (V1.1). Derived from the design handoff kept outside Git.
+  logoUrl: "/images/v1-1/tardelli-logo-h96.png",
+  logoWebpUrl: "/images/v1-1/tardelli-logo-h96.webp",
+  logoWidth: 351,
+  logoHeight: 96,
+  // Owner-confirmed corporate mailbox (P5 owner decisions, 2026-12-16).
+  email: "Rafael@tardellidataconsulting.com",
+  // No verified phone number: stays empty and hidden.
   phone: "",
-  // Publish only once confirmed against ABN Lookup / ASIC (owner decision).
-  abn: "",
-  acn: "",
+  // Owner-confirmed and checked on ABN Lookup on 2026-12-16 (active from 08 Oct 2024;
+  // ASIC registration shown on the ABN record). Displayed per P5 owner decisions.
+  abn: "88 681 356 409",
+  acn: "681 356 409",
+};
+
+/** Dedicated social sharing image (1200 x 630), derived from the approved skyline and logo. */
+export const socialImage = {
+  path: "/images/v1-1/tardelli-social-1200x630.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Tardelli Data Consulting: Engineering Data. Building Intelligence. Creating Solutions.",
 };
 
 /**
@@ -51,6 +64,9 @@ export const company = {
  */
 export const site = {
   origin: "https://tardellidataconsulting.com",
+  // The only host that may be indexed by search engines (owner decision). Every other host
+  // (www, Base44 previews, localhost, unknown) is served with noindex. See src/lib/indexing.js.
+  productionHost: "tardellidataconsulting.com",
   locale: "en_AU",
   lang: "en-AU",
 };
@@ -100,6 +116,28 @@ export function safeExternalUrl(value) {
   } catch {
     return "";
   }
+}
+
+/** Product hosts the owner approved after a public HTTPS check. Any other host is hidden. */
+export const approvedProductHosts = ["identidadecrista.app.br", "globalinsightagency.com"];
+
+/** Returns the URL only if it is https and on the approved product host list. */
+export function approvedProductUrl(value) {
+  const href = safeExternalUrl(value);
+  if (!href) return "";
+  return approvedProductHosts.includes(new URL(href).hostname) ? href : "";
+}
+
+/**
+ * Identifiers shown in the footer: rendered only when set.
+ * ABN and ACN must be 11 and 9 digits once spaces are removed, otherwise they are hidden.
+ */
+export function companyIdentifiers(details = company) {
+  const digits = (value) => (typeof value === "string" ? value.replace(/\s+/g, "") : "");
+  return [
+    /^\d{11}$/.test(digits(details.abn)) && `ABN ${details.abn.trim()}`,
+    /^\d{9}$/.test(digits(details.acn)) && `ACN ${details.acn.trim()}`,
+  ].filter(Boolean);
 }
 
 /** Valid email (simple shape check) or empty string. */
@@ -313,9 +351,9 @@ export const aiPrinciples = [
 
 /**
  * Product portfolio.
- * Website, support, privacy and store links stay empty (and hidden) until the owner confirms
- * them and a public HTTPS check passes. Candidate URLs are recorded in
- * docs/TARDELLI_WEBSITE_V1_IMPLEMENTATION_REPORT.md, not here.
+ * A website link is shown only when the owner enabled it and a public HTTPS check passed
+ * (2026-12-16): Identidade Cristã is enabled; Global Insight keeps its card but its link stays
+ * hidden (it lands on a sign-in page). Support, privacy and store links stay empty and hidden.
  * No app-store links before public launch.
  */
 export const products = [
@@ -338,7 +376,7 @@ export const products = [
     theme: "identidade",
     icon: BookOpen,
     status: "In development",
-    websiteUrl: "",
+    websiteUrl: "https://identidadecrista.app.br/",
     supportUrl: "",
     privacyUrl: "",
     appStoreUrl: "",
@@ -373,7 +411,7 @@ export const products = [
 /** Product links that may be shown: verified https only, empty values dropped. */
 export function productLinks(product) {
   return [
-    { kind: "website", label: "Visit website", href: safeExternalUrl(product.websiteUrl) },
+    { kind: "website", label: "Visit website", href: approvedProductUrl(product.websiteUrl) },
     { kind: "support", label: "Support", href: safeExternalUrl(product.supportUrl) },
     { kind: "privacy", label: "Privacy policy", href: safeExternalUrl(product.privacyUrl) },
     { kind: "store", label: "App Store", href: safeExternalUrl(product.appStoreUrl) },
